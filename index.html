@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8">
+  <title>Happy Rose Day Aanchal 🌹</title>
+
+  <style>
+    body {
+      background-color: #ffb6c1;
+      text-align: center;
+      font-family: Arial, sans-serif;
+      padding-top: 40px;
+      overflow: hidden;
+    }
+
+    h1 { color: darkred; }
+    p { font-size: 18px; }
+
+    .shayari {
+      margin: 20px auto;
+      width: 85%;
+      background: #fff0f5;
+      padding: 15px;
+      border-radius: 15px;
+      font-style: italic;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+    }
+
+    img {
+      width: 220px;
+      border-radius: 20px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+      margin-top: 10px;
+    }
+
+    button {
+      padding: 12px 25px;
+      font-size: 16px;
+      border: none;
+      border-radius: 25px;
+      cursor: pointer;
+      margin: 10px;
+      position: relative;
+    }
+
+    #yes {
+      background: red;
+      color: white;
+    }
+
+    #no {
+      background: gray;
+      color: white;
+      position: absolute;
+    }
+
+    /* ❤️ Floating hearts */
+    .heart {
+      position: fixed;
+      bottom: 0;
+      font-size: 24px;
+      animation: float 5s linear infinite;
+    }
+
+    @keyframes float {
+      0% { transform: translateY(0); opacity: 1; }
+      100% { transform: translateY(-700px); opacity: 0; }
+    }
+
+    /* 🌹 Fullscreen Yes message */
+    #overlay {
+      display: none;
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle, #ff9a9e, #fad0c4);
+      color: darkred;
+      z-index: 9999;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      text-align: center;
+      padding: 20px;
+    }
+
+    #overlay h2 {
+      font-size: 32px;
+      margin-bottom: 10px;
+    }
+
+    #overlay p {
+      font-size: 20px;
+      color: #333;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>🌹 Happy Rose Day Aanchal 🌹</h1>
+
+  <p>ये गुलाब सिर्फ Aanchal के लिए ❤️</p>
+
+  <div class="shayari">
+    गुलाब देकर तुझे ये एहसास दिलाया है,<br>
+    जितनी खूबसूरत तू है, उतना ही दिल में बसाया है।<br>
+    Rose Day पर बस इतना कहना है Aanchal,<br>
+    तेरा मुस्कुराना ही मेरी सबसे बड़ी दुआ है ❤️
+  </div>
+
+  <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/f/f6/Rose_flower.jpg/320px-Rose_flower.jpg">
+
+  <p><b>Aanchal, क्या तुम ये गुलाब स्वीकार करोगी? 🌹</b></p>
+
+  <button id="yes" onclick="yesClicked()">Yes ❤️</button>
+  <button id="no">No 🙈</button>
+
+  <!-- 🎵 Background Music -->
+  <audio autoplay loop>
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- 🌹 Fullscreen overlay -->
+  <div id="overlay">
+    <h2>🌹 Thank You Aanchal ❤️</h2>
+    <p>
+      आज तुमने सिर्फ गुलाब नहीं,<br>
+      मेरा दिल भी accept कर लिया 🌹<br><br>
+      Happy Rose Day 💖
+    </p>
+  </div>
+
+  <script>
+    function yesClicked() {
+      document.getElementById("overlay").style.display = "flex";
+    }
+
+    // No button dodge logic 😜
+    const noBtn = document.getElementById("no");
+    noBtn.addEventListener("mouseover", moveNo);
+    noBtn.addEventListener("touchstart", moveNo);
+
+    function moveNo() {
+      const x = Math.random() * (window.innerWidth - 100);
+      const y = Math.random() * (window.innerHeight - 50);
+      noBtn.style.left = x + "px";
+      noBtn.style.top = y + "px";
+    }
+
+    // ❤️ Hearts animation
+    setInterval(() => {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.innerText = "❤️";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDuration = (3 + Math.random() * 3) + "s";
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 5000);
+    }, 500);
+  </script>
+
+</body>
+</html>
